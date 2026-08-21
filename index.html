@@ -196,7 +196,7 @@ main{padding-top:var(--nav-h)}
    Grid helpers
 ============================================================ */
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items: flex-start}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .split.t{align-items:start}
@@ -216,9 +216,10 @@ main{padding-top:var(--nav-h)}
 .card .small{color:var(--sub)}
 .card-num{font-size:.9375rem;font-weight:600;color:var(--gold);letter-spacing:.08em;margin-bottom:16px}
 .card-plain{background:var(--soft);border:0;border-radius:var(--r);padding:32px}
+.card-plain .h4{margin-bottom:18px}
 
 /* Project card */
-.pj{cursor:pointer;display:block;text-align:left;width:100%;background:none;border:0;padding:0}
+.pj{cursor:pointer;display:flex;flex-direction:column;height:100%;text-align:left;width:100%;background:none;border:0;padding:0}
 .pj .ph{transition:transform .5s var(--ease)}
 .pj:hover .ph{transform:scale(1.012)}
 .pj-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
@@ -227,8 +228,8 @@ main{padding-top:var(--nav-h)}
   padding:4px 12px;border:1px solid var(--line);border-radius:999px
 }
 .pj h3{margin-top:14px;font-size:1.3125rem;line-height:1.4}
-.pj .small{margin-top:10px}
-.csr{margin-top:20px;border-top:1px solid var(--line-2);padding-top:16px;display:grid;gap:8px}
+.pj .small{margin-top:10px;margin-bottom:22px}
+.csr{margin-top:auto;border-top:1px solid var(--line-2);padding-top:18px;display:grid;gap:10px}
 .csr div{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:.9375rem;line-height:1.6}
 .csr dt,.csr b{color:var(--sub-2);font-weight:600;letter-spacing:.02em}
 .csr span{color:var(--ink-2)}
@@ -452,7 +453,6 @@ tr:last-child td{border-bottom:0}
     </a>
 
     <nav class="gnb" aria-label="주 메뉴">
-      <a href="#home" data-go="home" class="on">HOME</a>
       <a href="#about" data-go="about">ABOUT</a>
       <a href="#jewelresin" data-go="jewelresin">JEWEL RESIN</a>
       <a href="#projects" data-go="projects">PROJECTS</a>
@@ -469,7 +469,6 @@ tr:last-child td{border-bottom:0}
 </header>
 
 <div class="mnav" id="mnav">
-  <a href="#home" data-go="home">HOME</a>
   <a href="#about" data-go="about">ABOUT</a>
   <a href="#jewelresin" data-go="jewelresin">JEWEL RESIN</a>
   <a href="#projects" data-go="projects">PROJECTS</a>
@@ -1403,7 +1402,7 @@ $('#pj-tabs').innerHTML = PJ_CATS.map((c,i)=>`<button class="tab${i?'':' on'}" d
 function renderProjects(cat){
   const list = cat==='전체'?PROJECTS:PROJECTS.filter(p=>p.cat===cat);
   $('#pj-grid').innerHTML = list.map(p=>pjCard(p,true)).join('');
-  bindPj(); reveal();
+  bindPj(); alignCards(); reveal();
 }
 renderProjects('전체');
 $$('#pj-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
@@ -1434,9 +1433,32 @@ function openProject(id){
       </div>
     </div>`).join('');
   $('#pd-next').innerHTML = PROJECTS.filter(x=>x.id!==id).slice(0,3).map(x=>pjCard(x,false)).join('');
-  bindPj();
+  bindPj(); alignCards();
   go('project');
 }
+/* 프로젝트 카드 텍스트 밴드 높이 정렬 (다단 레이아웃에서 구분선·하단 맞춤) */
+function alignCards(){
+  const multi = window.innerWidth > 720;
+  ['#home-projects','#pj-grid','#pd-next'].forEach(sel=>{
+    const g = document.querySelector(sel); if(!g || !g.offsetParent) return;
+    const cards = [...g.querySelectorAll('.pj')]; if(!cards.length) return;
+    const eq = els =>{
+      els.forEach(e=>e.style.minHeight='');
+      if(!multi || els.length < 2) return;
+      const max = Math.max(...els.map(e=>e.getBoundingClientRect().height));
+      els.forEach(e=>e.style.minHeight = max + 'px');
+    };
+    ['h3','.small'].forEach(part=>eq(cards.map(c=>c.querySelector(part)).filter(Boolean)));
+    const rows = cards.map(c=>[...c.querySelectorAll('.csr div')]);
+    const n = Math.max(...rows.map(r=>r.length));
+    for(let i=0;i<n;i++) eq(rows.map(r=>r[i]).filter(Boolean));
+  });
+}
+let at;
+window.addEventListener('resize',()=>{clearTimeout(at);at=setTimeout(alignCards,150)});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignCards);
+window.addEventListener('load',alignCards);
+
 function bindPj(){
   $$('[data-pj]').forEach(b=>{ b.onclick = ()=>openProject(b.dataset.pj); });
 }
@@ -1477,7 +1499,7 @@ function go(name,tab){
   if(name==='contact') ctTab(tab==='resin'?'resin':'project');
   closeMenu();
   window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
-  reveal(true);
+  reveal(true); alignCards();
   if(location.hash.slice(1)!==name) history.replaceState(null,'','#'+name);
 }
 document.addEventListener('click',e=>{
@@ -1514,7 +1536,8 @@ window.addEventListener('scroll',()=>topBtn.classList.toggle('on',window.scrollY
 
 /* init */
 go(location.hash.slice(1)||'home');
-setTimeout(()=>reveal(true),60);
+alignCards();
+setTimeout(()=>{reveal(true);alignCards()},60);
 </script>
 </body>
 </html>
