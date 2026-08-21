@@ -94,6 +94,7 @@ h1,h2,h3,h4{letter-spacing:-.028em;line-height:1.16;font-weight:700}
 .btn-sm{height:44px;padding:0 22px;font-size:1rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px}
 .btn-row.center{justify-content:center}
+.btn-row.end{justify-content:flex-end}
 .link{
   display:inline-flex;align-items:center;gap:6px;font-size:1.0625rem;font-weight:600;
   color:var(--green);transition:gap .25s var(--ease)
@@ -215,6 +216,7 @@ main{padding-top:var(--nav-h)}
 .card .h4{margin-bottom:12px}
 .card .small{color:var(--sub)}
 .card-num{font-size:.9375rem;font-weight:600;color:var(--gold);letter-spacing:.08em;margin-bottom:16px}
+#home-services{grid-auto-rows:1fr;align-items:stretch}
 .card-plain{background:var(--soft);border:0;border-radius:var(--r);padding:32px}
 .card-plain .h4{margin-bottom:18px}
 
@@ -555,7 +557,7 @@ tr:last-child td{border-bottom:0}
         <h2 class="h2">무엇을 할 수 있다고 말하기보다<br>무엇을 해왔는지 보여드립니다.</h2>
       </div>
       <div class="g3" id="home-projects"></div>
-      <div class="btn-row mt-56 rv"><a class="btn btn-ghost" href="#projects" data-go="projects">전체 프로젝트 보기</a></div>
+      <div class="btn-row end mt-56 rv"><a class="btn btn-ghost" href="#projects" data-go="projects">전체 프로젝트 보기</a></div>
     </div>
   </section>
 
@@ -566,7 +568,7 @@ tr:last-child td{border-bottom:0}
         <h2 class="h2">제품이 정해지지 않은 단계에서도<br>함께 시작할 수 있습니다.</h2>
       </div>
       <div class="g3" id="home-services"></div>
-      <div class="btn-row mt-56 rv"><a class="btn btn-ghost" href="#services" data-go="services">서비스 자세히 보기</a></div>
+      <div class="btn-row end mt-56 rv"><a class="btn btn-ghost" href="#services" data-go="services">서비스 자세히 보기</a></div>
     </div>
   </section>
 
@@ -587,7 +589,7 @@ tr:last-child td{border-bottom:0}
         <h2 class="h2">현장에서 알게 된 것들을<br>기록합니다.</h2>
       </div>
       <div class="g4" id="home-insights"></div>
-      <div class="btn-row mt-56 rv"><a class="btn btn-ghost" href="#insights" data-go="insights">INSIGHTS 전체 보기</a></div>
+      <div class="btn-row end mt-56 rv"><a class="btn btn-ghost" href="#insights" data-go="insights">INSIGHTS 전체 보기</a></div>
     </div>
   </section>
 
@@ -1388,7 +1390,7 @@ function renderInsights(cat){
       <h3>${esc(p.t)}</h3>
       <time>${p.d}</time>
     </article>`).join('');
-  reveal();
+  alignCards(); reveal();
 }
 renderInsights('전체');
 $$('#in-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
@@ -1439,9 +1441,10 @@ function openProject(id){
 /* 프로젝트 카드 텍스트 밴드 높이 정렬 (다단 레이아웃에서 구분선·하단 맞춤) */
 function alignCards(){
   const multi = window.innerWidth > 720;
-  ['#home-projects','#pj-grid','#pd-next'].forEach(sel=>{
+  [['#home-projects','.pj'],['#pj-grid','.pj'],['#pd-next','.pj'],
+   ['#home-insights','.art'],['#in-feature','.art']].forEach(([sel,item])=>{
     const g = document.querySelector(sel); if(!g || !g.offsetParent) return;
-    const cards = [...g.querySelectorAll('.pj')]; if(!cards.length) return;
+    const cards = [...g.querySelectorAll(item)]; if(!cards.length) return;
     const eq = els =>{
       els.forEach(e=>e.style.minHeight='');
       if(!multi || els.length < 2) return;
@@ -1456,6 +1459,8 @@ function alignCards(){
 }
 let at;
 window.addEventListener('resize',()=>{clearTimeout(at);at=setTimeout(alignCards,150)});
+const mqAlign = window.matchMedia && window.matchMedia('(max-width:720px)');
+if(mqAlign && mqAlign.addEventListener) mqAlign.addEventListener('change',alignCards);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignCards);
 window.addEventListener('load',alignCards);
 
