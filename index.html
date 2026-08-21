@@ -271,6 +271,9 @@ td:first-child{font-weight:600}
 tr:last-child td{border-bottom:0}
 .hi{background:#f7faf8}
 .hi td:first-child{color:var(--green)}
+.tbl-wrap.fit table{min-width:0}
+.tbl-wrap.fit th{white-space:normal}
+.tbl-wrap.fit th,.tbl-wrap.fit td{word-break:keep-all}
 
 /* Accordion */
 .acc{border-top:1px solid var(--line)}
@@ -309,6 +312,7 @@ tr:last-child td{border-bottom:0}
 
 /* Case study */
 .cs-block{display:grid;grid-template-columns:220px 1fr;gap:48px;padding:56px 0;border-top:1px solid var(--line)}
+#pd-blocks .cs-block:first-child{border-top:0;padding-top:0}
 .cs-block .n{font-size:.9375rem;font-weight:600;letter-spacing:.1em;color:var(--gold)}
 .cs-block h3{margin-top:10px;font-size:1.375rem}
 .overview{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -322,6 +326,7 @@ tr:last-child td{border-bottom:0}
   border:1px solid #dfe7e2;border-radius:999px;padding:10px 20px
 }
 .flow s{text-decoration:none;color:#b9b9c0;font-size:1rem}
+.flow span{display:inline-flex;align-items:center;gap:10px}
 
 /* Forms */
 .form{display:grid;gap:24px}
@@ -411,8 +416,9 @@ tr:last-child td{border-bottom:0}
   .burger{display:flex}
   .mnav{display:block}
   .shop{display:none}
-  .g4,.stats,.logos{grid-template-columns:repeat(3,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr);gap:28px}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .g3,.g4,.stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr);gap:28px}
   .split{grid-template-columns:1fr;gap:40px}
   .cs-block{grid-template-columns:1fr;gap:20px;padding:44px 0}
   .overview{grid-template-columns:repeat(2,1fr);gap:28px}
@@ -431,6 +437,10 @@ tr:last-child td{border-bottom:0}
   .logos{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
   .ftr-top{grid-template-columns:1fr 1fr;gap:36px}
+  .ftr-brand{grid-column:1/-1;order:1}
+  .ftr-menu{order:2}
+  .ftr-shop{order:3}
+  .ftr-contact{grid-column:1/-1;order:4}
   .cta{padding:56px 24px;border-radius:20px}
   .card,.card-plain{padding:26px}
   .sec-head{margin-bottom:40px}
@@ -438,6 +448,21 @@ tr:last-child td{border-bottom:0}
   .btn-row{gap:10px}
   .overview{grid-template-columns:1fr}
   .hero-visual .r-16x7{aspect-ratio:4/3}
+  .flow{flex-direction:column;align-items:flex-start;gap:6px}
+  .flow span{flex-direction:column;align-items:flex-start;gap:6px}
+  .flow s{transform:rotate(90deg);margin-left:20px;line-height:1}
+  .tbl-wrap.fit th,.tbl-wrap.fit td{padding:14px 12px}
+  .tbl-wrap.stack{border:0;background:none;overflow:visible;border-radius:0}
+  .tbl-wrap.stack table{min-width:0;display:block}
+  .tbl-wrap.stack thead{display:none}
+  .tbl-wrap.stack tbody,.tbl-wrap.stack tr,.tbl-wrap.stack td{display:block}
+  .tbl-wrap.stack tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:12px}
+  .tbl-wrap.stack tr:last-child{margin-bottom:0}
+  .tbl-wrap.stack tr.hi{background:#f7faf8;border-color:#dfe7e2}
+  .tbl-wrap.stack td{border:0;padding:9px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  .tbl-wrap.stack td:first-child{display:block;font-size:1.0625rem;padding:0 0 14px;margin-bottom:6px;border-bottom:1px solid var(--line-2)}
+  .tbl-wrap.stack td:not(:first-child)::before{content:attr(data-l);color:var(--sub-2);font-weight:600;font-size:.9375rem;white-space:nowrap}
+  .tbl-wrap.stack td:not(:first-child){font-size:.9375rem;color:var(--ink-2);text-align:right}
 }
 </style>
 </head>
@@ -704,7 +729,7 @@ tr:last-child td{border-bottom:0}
         <div class="rv">
           <p class="body">앤데코는 2011년부터 CLAY&amp;DECO를 운영하며 레진공예 소재와 부자재 판매, 소재 상담, 몰드 설계·제작, 도금, 제품 제작 등 다양한 경험을 축적해 왔습니다.</p>
           <p class="body mt-16">MUSEED STUDIO는 이 경험을 기반으로 기업·기관 프로젝트의 기획과 제작 영역으로 확장한 브랜드입니다. 두 브랜드는 역할을 나누어 운영됩니다.</p>
-          <div class="tbl-wrap mt-32">
+          <div class="tbl-wrap fit mt-32">
             <table>
               <thead><tr><th>구분</th><th>CLAY&amp;DECO</th><th>MUSEED STUDIO</th></tr></thead>
               <tbody>
@@ -804,13 +829,13 @@ tr:last-child td{border-bottom:0}
         <h2 class="h2">시간이 지난 뒤의 차이</h2>
         <p class="lead">실제 보관 샘플을 기준으로 시간 경과에 따른 상태를 비교해 안내드립니다. 아래 항목은 보관 조건에 따라 달라질 수 있어, 상담 시 실물 샘플과 함께 확인하시는 것을 권장합니다.</p>
       </div>
-      <div class="tbl-wrap rv">
+      <div class="tbl-wrap stack rv">
         <table>
           <thead><tr><th>구분</th><th>투명도</th><th>장기 보관 후 변색</th><th>작업 편차</th><th>완제품 사용</th></tr></thead>
           <tbody>
-            <tr><td>일반 저가형 레진</td><td>보통</td><td>비교적 빠르게 발생</td><td>큼</td><td>제한적</td></tr>
-            <tr><td>일반 공예용 레진</td><td>양호</td><td>점진적으로 발생</td><td>보통</td><td>조건부 가능</td></tr>
-            <tr class="hi"><td>주얼레진</td><td>우수</td><td>저항성 확보</td><td>작음</td><td>가능</td></tr>
+            <tr><td>일반 저가형 레진</td><td data-l="투명도">보통</td><td data-l="장기 보관 후 변색">비교적 빠르게 발생</td><td data-l="작업 편차">큼</td><td data-l="완제품 사용">제한적</td></tr>
+            <tr><td>일반 공예용 레진</td><td data-l="투명도">양호</td><td data-l="장기 보관 후 변색">점진적으로 발생</td><td data-l="작업 편차">보통</td><td data-l="완제품 사용">조건부 가능</td></tr>
+            <tr class="hi"><td>주얼레진</td><td data-l="투명도">우수</td><td data-l="장기 보관 후 변색">저항성 확보</td><td data-l="작업 편차">작음</td><td data-l="완제품 사용">가능</td></tr>
           </tbody>
         </table>
       </div>
@@ -862,7 +887,7 @@ tr:last-child td{border-bottom:0}
         </div>
         <div class="rv">
           <div class="flow">
-            <em>레진</em><s>→</s><em>몰드</em><s>→</s><em>프레임</em><s>→</s><em>도금</em><s>→</s><em>부자재</em><s>→</s><em>샘플링</em><s>→</s><em>제작</em><s>→</s><em>납품</em>
+            <em>레진</em><span><s>→</s><em>몰드</em></span><span><s>→</s><em>프레임</em></span><span><s>→</s><em>도금</em></span><span><s>→</s><em>부자재</em></span><span><s>→</s><em>샘플링</em></span><span><s>→</s><em>제작</em></span><span><s>→</s><em>납품</em></span>
           </div>
           <div class="ph r-3x2 mt-32" data-label="몰드 설계 · 샘플 제작 과정 이미지"></div>
         </div>
@@ -1161,7 +1186,7 @@ tr:last-child td{border-bottom:0}
         </a>
         <p>기업과 기관의 이야기를 제품과 오브젝트로 구현하는 B2B Creative Object Studio.<br>Plant Ideas. Create Value.</p>
       </div>
-      <div>
+      <div class="ftr-menu">
         <h5>MENU</h5>
         <ul>
           <li><a href="#about" data-go="about">ABOUT</a></li>
@@ -1172,7 +1197,7 @@ tr:last-child td{border-bottom:0}
           <li><a href="#contact" data-go="contact">CONTACT</a></li>
         </ul>
       </div>
-      <div>
+      <div class="ftr-contact">
         <h5>CONTACT</h5>
         <ul>
           <li>T. 000-0000-0000</li>
@@ -1182,7 +1207,7 @@ tr:last-child td{border-bottom:0}
           <li><a href="#contact" data-go="contact" data-tab="resin">주얼레진 B2B 문의</a></li>
         </ul>
       </div>
-      <div>
+      <div class="ftr-shop">
         <h5>SHOP</h5>
         <ul>
           <li><a href="#" onclick="return false;">CLAY&amp;DECO SHOP →</a></li>
@@ -1447,16 +1472,27 @@ function alignCards(){
    ['#home-insights','.art'],['#in-feature','.art']].forEach(([sel,item])=>{
     const g = document.querySelector(sel); if(!g || !g.offsetParent) return;
     const cards = [...g.querySelectorAll(item)]; if(!cards.length) return;
+    cards.forEach(c=>c.querySelectorAll('h3,.small,.csr div').forEach(e=>e.style.minHeight=''));
+    if(!multi) return;
+    /* 같은 줄에 놓인 카드끼리만 높이를 맞춘다 */
+    const rows = [];
+    cards.forEach(c=>{
+      const top = Math.round(c.getBoundingClientRect().top);
+      const row = rows.find(r=>Math.abs(r.top-top) < 8);
+      if(row) row.items.push(c); else rows.push({top, items:[c]});
+    });
     const eq = els =>{
-      els.forEach(e=>e.style.minHeight='');
-      if(!multi || els.length < 2) return;
+      if(els.length < 2) return;
       const max = Math.max(...els.map(e=>e.getBoundingClientRect().height));
       els.forEach(e=>e.style.minHeight = max + 'px');
     };
-    ['h3','.small'].forEach(part=>eq(cards.map(c=>c.querySelector(part)).filter(Boolean)));
-    const rows = cards.map(c=>[...c.querySelectorAll('.csr div')]);
-    const n = Math.max(...rows.map(r=>r.length));
-    for(let i=0;i<n;i++) eq(rows.map(r=>r[i]).filter(Boolean));
+    rows.forEach(({items})=>{
+      if(items.length < 2) return;
+      ['h3','.small'].forEach(part=>eq(items.map(c=>c.querySelector(part)).filter(Boolean)));
+      const csr = items.map(c=>[...c.querySelectorAll('.csr div')]);
+      const n = Math.max(...csr.map(r=>r.length));
+      for(let i=0;i<n;i++) eq(csr.map(r=>r[i]).filter(Boolean));
+    });
   });
 }
 let at;
@@ -1500,6 +1536,7 @@ function toast(msg){
 const PAGES=['home','about','jewelresin','projects','project','services','insights','contact'];
 function go(name,tab){
   if(!PAGES.includes(name)) name='home';
+  if(name==='project' && !$('#pd-title').textContent.trim()){ openProject(PROJECTS[0].id); return; }
   $$('.page').forEach(p=>p.classList.remove('on'));
   const el=document.getElementById('page-'+name); if(el) el.classList.add('on');
   $$('.gnb a, .mnav a').forEach(a=>a.classList.toggle('on', a.dataset.go===name));
