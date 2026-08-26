@@ -51,7 +51,7 @@ img{max-width:100%;display:block}
   letter-spacing:.18em;text-transform:uppercase;color:var(--gold)
 }
 h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:keep-all}
-.d0{font-size:clamp(2.375rem,7.2vw,6.25rem);line-height:.98;letter-spacing:-.046em;font-weight:700}
+.d0{font-size:clamp(2.375rem,7.2vw,6.25rem);line-height:1.02;letter-spacing:-.028em;font-weight:700}
 .d1{font-size:clamp(1.875rem,4vw,3.25rem);line-height:1.12;letter-spacing:-.038em}
 .d2{font-size:clamp(1.5rem,2.8vw,2.25rem);line-height:1.2;letter-spacing:-.032em}
 .d3{font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.35;letter-spacing:-.028em}
@@ -147,13 +147,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 .arrow:hover i{opacity:1;transform:translateX(4px)}
 
 /* ---------- marquee ---------- */
-.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap}
-.mq-in{display:inline-flex;gap:54px;will-change:transform}
-.mq-in span{
-  display:inline-flex;align-items:center;gap:54px;font-size:clamp(1.25rem,2.2vw,1.75rem);
-  font-weight:600;letter-spacing:-.02em;color:var(--mute)
-}
-.mq-in span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
 
 /* ---------- statement ---------- */
 .stmt{padding:180px 0}
@@ -164,8 +157,19 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 .stmt p w{display:inline-block;opacity:.2;transition:opacity .1s linear}
 
 /* ---------- fact / about ---------- */
-.facts{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
-.facts-q{font-size:clamp(1.375rem,2vw,1.75rem);letter-spacing:-.03em;line-height:1.3;font-weight:700}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:88px;align-items:start}
+.facts{display:flex;flex-direction:column;gap:52px}
+.facts-a{max-width:62ch}
+
+/* 겹쳐 놓은 사진 2장 — 크기와 비율을 다르게 두고 한쪽만 물린다 */
+.about-media{position:relative;padding-bottom:22%}
+.about-media figure{margin:0}
+.am-a{width:74%;margin-left:auto}
+.am-b{position:absolute;left:0;bottom:0;width:54%}
+.am-b .fig{outline:9px solid var(--bg)}
+.am-cap{margin-top:14px;font-size:.9375rem;color:var(--mute-d);line-height:1.6}
+.am-a .am-cap{text-align:right}
+.am-b .am-cap{position:absolute;top:100%;left:0;margin-top:12px}
 .facts-a{display:grid;gap:26px}
 .facts-a p{font-size:1.0625rem;line-height:1.85;color:var(--mute);padding-left:30px;position:relative;word-break:keep-all}
 .facts-a p::before{content:"";position:absolute;left:0;top:14px;width:14px;height:1px;background:var(--gold)}
@@ -176,6 +180,8 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
 /* ---------- process (horizontal) ---------- */
 .proc{overflow:hidden;background:var(--bg-2)}
+#proc-view{scrollbar-width:none;-ms-overflow-style:none}
+#proc-view::-webkit-scrollbar{display:none;width:0;height:0}
 @media (min-width:761px){
   .proc{
     min-height:100vh;min-height:100dvh;padding:clamp(56px,9vh,112px) 0;
@@ -206,7 +212,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 .ph::after{content:attr(data-t);font-size:.9375rem;color:rgba(21,24,27,.34);padding:0 28px;line-height:1.6}
 .ph.g{background:linear-gradient(140deg,#e2eae3 0%,#d5e0d8 60%,#e6ece7 100%)}
 .ph.w{background:linear-gradient(140deg,#f3ecdd 0%,#eae0cb 60%,#f5efe2 100%)}
-.r43{aspect-ratio:4/3}.r54{aspect-ratio:5/4}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}
+.r43{aspect-ratio:4/3}.r54{aspect-ratio:5/4}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}.r45{aspect-ratio:4/5}
 
 .flip{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
 .flip div span{display:block;font-size:.9375rem;color:var(--mute-d);letter-spacing:.04em;margin-bottom:10px}
@@ -224,10 +230,9 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 .svc{border-top:1px solid var(--line-d)}
 .srow{border-bottom:1px solid var(--line-d);position:relative}
 .srow button{
-  width:100%;display:grid;grid-template-columns:74px 1fr 44px;gap:28px;align-items:center;
+  width:100%;display:grid;grid-template-columns:1fr 44px;gap:28px;align-items:center;
   padding:36px 0;text-align:left
 }
-.srow .n{font-size:.9375rem;font-weight:700;letter-spacing:.14em;color:var(--gold)}
 .srow h3{font-size:clamp(1.1875rem,1.9vw,1.5rem);letter-spacing:-.028em;transition:transform .5s var(--e)}
 .srow:hover h3{transform:translateX(10px)}
 .srow .alt{display:block;font-size:.9375rem;font-weight:500;color:var(--mute-d);margin-top:8px;letter-spacing:-.01em}
@@ -236,7 +241,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 .srow .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
 .srow.on .pm::after{transform:translate(-50%,-50%) rotate(0)}
 .spanel{height:0;overflow:hidden}
-.spanel-in{padding:0 0 40px 102px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.spanel-in{padding:0 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
 .spanel .body{color:var(--mute-d)}
 .spanel ul{margin-top:22px;display:grid;gap:10px}
 .spanel li{font-size:1rem;color:var(--ink-d);padding-left:18px;position:relative}
@@ -280,15 +285,14 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 /* ---------- contact ---------- */
 .contact{padding:180px 0 140px;text-align:center;overflow:hidden;background:var(--green);color:#fff}
 .contact .eyebrow{color:#c8a765}
-.contact .lead{color:rgba(255,255,255,.72)}
 .contact .d1{margin-top:32px}
-.contact .lead{margin:28px auto 0;max-width:34rem;color:var(--mute)}
+.contact .lead{margin:28px auto 0;max-width:34rem;color:#cfded6}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px;text-align:left}
 .way{
   border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:34px 32px;display:flex;flex-direction:column;
-  transition:background .45s var(--e),border-color .45s var(--e),transform .45s var(--e)
+  transition:border-color .45s var(--e),transform .45s var(--e)
 }
-.way:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);transform:translateY(-4px)}
+.way:hover{border-color:rgba(255,255,255,.46);transform:translateY(-4px)}
 .way h3{margin:0 0 12px;font-size:1.25rem;letter-spacing:-.028em;line-height:1.35}
 .way p{font-size:.9375rem;line-height:1.65;color:rgba(255,255,255,.7)}
 .way .go{margin-top:auto;padding-top:24px;font-size:1rem;font-weight:600;display:inline-flex;gap:8px;align-items:center}
@@ -320,7 +324,10 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
   .hd-cta{display:none}
   .menu-btn{display:flex}
   .sheet{display:flex}
-  .facts,.feat,.resin,.org-head,.spanel-in{grid-template-columns:1fr;gap:44px}
+  .about-grid,.feat,.resin,.org-head,.spanel-in{grid-template-columns:1fr;gap:44px}
+  .about-media{padding-bottom:16%;width:100%;max-width:720px;margin-inline:auto}
+  .am-a{width:68%}
+  .am-b{width:50%}
   .pjs,.posts,.ways{grid-template-columns:repeat(2,1fr)}
   .steps4{grid-template-columns:repeat(2,1fr)}
   .sec{padding:120px 0}
@@ -333,18 +340,25 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
   :root{--pad:20px;--nav:64px}
   .sec{padding:88px 0}
   .stmt{padding:96px 0}
+  .about-media{padding-bottom:0;display:grid;gap:16px}
+  .am-a,.am-b{position:static;width:100%;margin:0}
+  .am-b .fig{outline:0}
+  .am-b .am-cap{position:static;margin-top:14px}
+  .am-a .am-cap{text-align:left}
   .contact{padding:96px 0 88px}
   .hero{padding:calc(var(--nav) + 24px) 0 36px;min-height:92svh}
   .hero-foot{grid-template-columns:1fr;gap:32px;margin-top:40px}
   .pjs,.posts,.ways,.docs,.steps4{grid-template-columns:1fr}
   .pjs{margin-top:64px}
   .flip{gap:28px}
-  .srow button{grid-template-columns:52px 1fr 40px;gap:16px;padding:28px 0}
+  .srow button{grid-template-columns:1fr 40px;gap:16px;padding:28px 0}
   .svc-foot{grid-template-columns:1fr;padding:32px 26px;gap:24px}
   .btn{width:100%}
   .hero-act{width:100%}
-  .mq{padding:20px 0}
-  .pcard{width:78vw;min-height:0;padding:32px 28px}
+  .proc-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:36px}
+  .proc-head .lead{max-width:none}
+  .track{flex-direction:column;gap:16px}
+  .pcard{width:auto;min-height:0;padding:32px 28px}
   .ft-top{grid-template-columns:1fr 1fr;gap:36px}
   .ft-brand,.ft-top>div:last-child{grid-column:1/-1}
   .ct-foot{gap:10px 20px}
@@ -438,14 +452,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 </section>
 
 <!-- ===================== MARQUEE ===================== -->
-<div class="mq" id="mq">
-  <div class="mq-in" id="mq-in">
-    <span>Plant Ideas. Create Value.</span>
-    <span>잘 듣고, 제대로 만듭니다</span>
-    <span>Creative Object Studio</span>
-  </div>
-</div>
-
 <!-- ===================== STATEMENT ===================== -->
 <section class="stmt">
   <div class="wrap">
@@ -455,11 +461,11 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
 <!-- ===================== ABOUT / FACTS ===================== -->
 <section class="sec" id="about">
-  <div class="wrap">
+  <div class="wrap about-grid">
     <div class="facts">
       <div>
         <p class="eyebrow rv">About</p>
-        <h2 class="facts-q rv" style="margin-top:26px">MUSEED STUDIO는<br>어떤 회사인가요?</h2>
+        <h2 class="d1 rv" style="margin-top:26px">MUSEED STUDIO는<br>어떤 회사인가요?</h2>
         <div class="chips rv">
           <span class="chip">2011년 설립</span>
           <span class="chip">자체 소재 개발</span>
@@ -474,6 +480,17 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
         <p class="rv">기념품·굿즈 제작은 물론, 아직 무엇으로 표현할지 정해지지 않은 단계의 기획부터 함께 시작할 수 있습니다.</p>
         <p class="rv link-row"><a class="arrow" href="#project">프로젝트로 확인하기 <i>→</i></a></p>
       </div>
+    </div>
+
+    <div class="about-media rv">
+      <figure class="am am-a">
+        <div class="fig"><div class="ph r45" data-t="공방에서 소재를 다루는 손 — 세로 컷"></div></div>
+        <figcaption class="am-cap">작업 중인 공방</figcaption>
+      </figure>
+      <figure class="am am-b">
+        <div class="fig"><div class="ph r32 g" data-t="직접 제작한 몰드와 완성된 오브젝트"></div></div>
+        <figcaption class="am-cap">직접 설계한 몰드</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -553,7 +570,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
     <div class="svc" id="svc">
       <div class="srow rv">
         <button aria-expanded="false">
-          <span class="n">01</span>
           <span><h3>브랜드 굿즈 · 오브젝트<span class="alt">판촉물 · 브랜드 굿즈 기획제작</span></h3></span>
           <span class="pm"></span>
         </button>
@@ -568,7 +584,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
       <div class="srow rv">
         <button aria-expanded="false">
-          <span class="n">02</span>
           <span><h3>기업 · 기관 기념품<span class="alt">창립기념품 · 시상품 · 행사 기념품</span></h3></span>
           <span class="pm"></span>
         </button>
@@ -583,7 +598,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
       <div class="srow rv">
         <button aria-expanded="false">
-          <span class="n">03</span>
           <span><h3>맞춤 제품 개발 · 샘플<span class="alt">시제품 · 소량 특수 제작</span></h3></span>
           <span class="pm"></span>
         </button>
@@ -598,7 +612,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
       <div class="srow rv">
         <button aria-expanded="false">
-          <span class="n">04</span>
           <span><h3>소재 · 몰드 · 도금 기술<span class="alt">실리콘 몰드 주문제작 · 표면 가공</span></h3></span>
           <span class="pm"></span>
         </button>
@@ -613,7 +626,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
 
       <div class="srow rv">
         <button aria-expanded="false">
-          <span class="n">05</span>
           <span><h3>패키지 · 브랜드 오브젝트<span class="alt">전용 패키지 · 공간 오브젝트</span></h3></span>
           <span class="pm"></span>
         </button>
@@ -957,11 +969,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
 
-  /* ---------------- 마퀴 ---------------- */
-  const mqIn = $('#mq-in');
-  mqIn.innerHTML += mqIn.innerHTML;
-  gsap.to(mqIn, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-
   /* ---------------- 공통 등장 ---------------- */
   $$('.rv').forEach(el => {
     gsap.from(el, {
@@ -1023,17 +1030,15 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.036em;line-height:1.08;word-break:k
       });
     },
     '(max-width: 760px)': function () {
+      /* 모바일에서는 가로 이동 없이 세로로 쌓는다 (CSS가 담당) */
       const view = $('#proc-view');
-      view.style.overflowX = 'auto';
-      view.style.scrollSnapType = 'x mandatory';
-      view.style.paddingBottom = '10px';
-      view.style.webkitOverflowScrolling = 'touch';
-      $$('.pcard').forEach(c => c.style.scrollSnapAlign = 'start');
-      return () => {
-        view.style.overflowX = view.style.scrollSnapType = view.style.paddingBottom = '';
-        view.scrollLeft = 0;
-        $$('.pcard').forEach(c => c.style.scrollSnapAlign = '');
-      };
+      view.scrollLeft = 0;
+      gsap.set('#track', { clearProps: 'transform' });
+      const cards = gsap.from('.pcard', {
+        y: 28, opacity: 0, duration: .7, stagger: .07, ease: 'power3.out',
+        scrollTrigger: { trigger: '.proc', start: 'top 78%' }
+      });
+      return () => { cards.scrollTrigger && cards.scrollTrigger.kill(); cards.kill(); };
     }
   });
 
